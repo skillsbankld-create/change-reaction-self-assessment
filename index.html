@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Change Reaction Self-Assessment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #12104F;
+  --blue: #4A86E8;
+  --teal: #3FBCA8;
+  --yellow: #FFB83B;
+  --orange: #F26B45;
+  --bg: #FFFFFF;
+  --surface: #F3F6FD;
+  --ink: #12104F;
+  --muted: #5A5A7A;
+  --line: #DCE3F2;
+  --btn-ink: #FFFFFF;
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E0D2E; --surface: #1A1946; --ink: #EEF2FF; --muted: #A9AECB; --line: #2D2C63; --navy: #EEF2FF;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E0D2E; --surface: #1A1946; --ink: #EEF2FF; --muted: #A9AECB; --line: #2D2C63; --navy: #EEF2FF;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: inherit; }
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+html, body { margin: 0; background: var(--bg); color: var(--ink); }
+body { font-family: "Figtree", "IBM Plex Sans Arabic", "Segoe UI", Arial, sans-serif; font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+html[lang="ar"] body { font-family: "IBM Plex Sans Arabic", "Figtree", "Segoe UI", Tahoma, Arial, sans-serif; line-height: 1.75; }
+html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] .statement { letter-spacing: 0 !important; line-height: 1.4; }
+.wrap { max-width: 640px; margin: 0 auto; padding: 24px 22px 56px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; color: var(--ink); }
+p { margin: 0 0 14px; }
+button { font: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 8px; }
+
+.brandbar { display: flex; align-items: center; gap: 12px; padding-bottom: 16px; margin-bottom: 8px; border-bottom: 1px solid var(--line); }
+.brand { height: 34px; width: auto; color: var(--navy); display: block; }
+.lang { margin-inline-start: auto; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 7px 16px; font-weight: 700; font-size: 15px; }
+.lang:hover { border-color: var(--blue); }
+
+.shapes { display: flex; gap: 10px; align-items: center; }
+.sh { width: 30px; height: 30px; flex: none; }
+.sh.circle { border-radius: 50%; background: var(--teal); }
+.sh.square { background: var(--yellow); }
+.sh.tri { width: 0; height: 0; border-left: 16px solid transparent; border-right: 16px solid transparent; border-bottom: 28px solid var(--orange); }
+.bar-accent { display: inline-block; width: 6px; align-self: stretch; background: var(--blue); border-radius: 2px; }
+
+.hero { display: flex; gap: 16px; margin: 26px 0 22px; }
+.hero h1 { font-size: clamp(32px, 7vw, 44px); font-weight: 800; letter-spacing: -0.02em; }
+.lede { font-size: 19px; color: var(--muted); }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 26px 0 30px; }
+.fact { background: var(--surface); border-radius: 14px; padding: 14px; }
+.fact b { display: block; font-size: 22px; color: var(--ink); }
+.fact span { font-size: 14px; color: var(--muted); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 999px; padding: 15px 30px; font-weight: 700; font-size: 17px; background: var(--blue); color: var(--btn-ink); }
+.btn.ghost { background: transparent; color: var(--ink); border: 2px solid var(--line); padding: 13px 24px; }
+.start-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.note { font-size: 14px; color: var(--muted); margin-top: 18px; }
+
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
+.count { font-weight: 700; font-size: 15px; color: var(--muted); }
+.back { background: none; border: 0; color: var(--muted); font-weight: 600; padding: 6px 0; }
+.back[disabled] { visibility: hidden; }
+.track { height: 6px; background: var(--line); border-radius: 6px; margin: 14px 0 34px; overflow: hidden; }
+.fill { height: 100%; width: 0; background: var(--blue); border-radius: 6px; transition: width .3s ease; }
+.statement { font-size: clamp(23px, 5.4vw, 29px); font-weight: 700; letter-spacing: -0.01em; min-height: 3.6em; margin-bottom: 26px; }
+.prompt { font-size: 15px; color: var(--muted); margin-bottom: 10px; }
+.scale { display: grid; gap: 10px; }
+.opt { display: flex; align-items: center; gap: 14px; width: 100%; text-align: start; background: var(--surface); color: var(--ink); border: 2px solid transparent; border-radius: 14px; padding: 14px 16px; font-weight: 600; }
+.opt .dot { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 15px; background: var(--bg); color: var(--ink); border: 2px solid var(--line); flex: none; }
+.opt:hover { border-color: var(--line); }
+.opt[aria-pressed="true"] { border-color: var(--blue); }
+.opt[aria-pressed="true"] .dot { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+.res-head { margin: 26px 0 8px; }
+.res-head h1 { font-size: clamp(28px, 6.4vw, 38px); font-weight: 800; letter-spacing: -0.02em; margin-top: 10px; }
+.chart { margin: 26px 0 8px; display: grid; gap: 18px; }
+.row { display: grid; grid-template-columns: 34px 1fr; gap: 14px; align-items: center; }
+.row .name { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 6px; }
+.row .name span:last-child { color: var(--muted); font-weight: 600; font-size: 15px; }
+.meter { height: 14px; border-radius: 8px; background: var(--line); overflow: hidden; }
+.meter i { display: block; height: 100%; width: 0; border-radius: 8px; transition: width .8s cubic-bezier(.2,.7,.2,1); }
+.legend { font-size: 14px; color: var(--muted); margin: 6px 0 28px; }
+.profile { border-top: 1px solid var(--line); padding-top: 22px; margin-top: 22px; }
+.profile h3 { font-size: 21px; margin-bottom: 8px; display: flex; align-items: center; gap: 10px; }
+.profile ul, .reflect ul { margin: 6px 0 12px; padding-inline-start: 20px; padding-inline-end: 0; }
+.profile li { margin-bottom: 4px; }
+.sub { font-weight: 700; margin: 14px 0 4px; }
+.reflect { background: var(--surface); border-radius: 16px; padding: 20px 20px 8px; margin: 30px 0; }
+.reflect h3 { font-size: 19px; margin-bottom: 10px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+.hidden { display: none !important; }
+@media (prefers-reduced-motion: reduce) { .fill, .meter i { transition: none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="brandbar"><svg class="brand" viewBox="0 0 142.67 45.69" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Skills Bank"><g><g><g><g><path d="M45.69 0.28 45.69 10.71C45.69 10.86 45.57 10.99 45.41 10.99L40.9 10.99C40.75 10.99 40.62 10.87 40.62 10.71L40.62 5.24C40.62 5.22 40.6 5.2 40.58 5.2L35 5.2C34.85 5.2 34.72 5.08 34.72 4.92L34.72 0.28C34.72 0.13 34.84 0 35 0L45.42 0C45.56 0 45.69 0.12 45.69 0.28Z" fill="currentColor"/><path d="M45.69 17.35 45.69 45.24C45.69 45.49 45.49 45.7 45.23 45.7L0.46 45.7C0.2 45.69 0 45.49 0 45.23L0 0.46C0 0.2 0.2 0 0.46 0L28.59 0C28.84 0 29.05 0.2 29.05 0.46L29.05 16.9 45.24 16.9C45.48 16.89 45.69 17.1 45.69 17.35Z" fill="currentColor"/></g></g><g><path d="M59.02 20.74C56.46 20.74 54.39 20.41 52.84 19.76L52.84 16.8C53.72 17.13 54.67 17.4 55.69 17.6 56.71 17.81 57.72 17.91 58.72 17.91 60.3 17.91 61.48 17.73 62.27 17.36 63.06 16.99 63.45 16.25 63.45 15.14 63.45 14.46 63.29 13.92 62.96 13.51 62.63 13.1 62.09 12.75 61.33 12.45 60.57 12.15 59.52 11.84 58.19 11.51 56.06 10.96 54.56 10.25 53.7 9.4 52.84 8.55 52.41 7.37 52.41 5.88 52.41 4.14 53.05 2.77 54.32 1.79 55.58 0.8 57.48 0.31 60 0.31 61.15 0.31 62.23 0.39 63.25 0.56 64.27 0.72 65.06 0.91 65.63 1.11L65.63 4.06C64.07 3.47 62.35 3.17 60.46 3.17 58.98 3.17 57.83 3.37 57.01 3.75 56.19 4.14 55.78 4.85 55.78 5.87 55.78 6.47 55.92 6.95 56.21 7.32 56.5 7.69 57 8.01 57.71 8.28 58.42 8.55 59.4 8.84 60.65 9.17 62.27 9.58 63.53 10.07 64.42 10.63 65.31 11.19 65.94 11.85 66.3 12.6 66.66 13.35 66.84 14.19 66.84 15.14 66.84 16.88 66.19 18.25 64.9 19.25 63.6 20.24 61.64 20.74 59.02 20.74Z" fill="currentColor"/><path d="M70.09 20.43 70.09 0.62 73.44 0.62 73.44 9.73 81.87 0.62 85.75 0.62 78.46 8.62 86.06 20.43 82.49 20.43 76.37 10.74 73.45 13.88 73.45 20.43 70.09 20.43Z" fill="currentColor"/><path d="M89.32 20.43 89.32 0.62 92.67 0.62 92.67 20.43 89.32 20.43Z" fill="currentColor"/><path d="M96.55 20.43 96.55 0.62 99.9 0.62 99.9 17.85 110.05 17.85 110.05 20.43 96.55 20.43Z" fill="currentColor"/><path d="M112.7 20.43 112.7 0.62 116.05 0.62 116.05 17.85 126.2 17.85 126.2 20.43 112.7 20.43Z" fill="currentColor"/><path d="M134.86 20.74C132.3 20.74 130.23 20.41 128.68 19.76L128.68 16.8C129.56 17.13 130.51 17.4 131.53 17.6 132.55 17.81 133.56 17.91 134.56 17.91 136.14 17.91 137.32 17.73 138.11 17.36 138.9 16.99 139.29 16.25 139.29 15.14 139.29 14.46 139.13 13.92 138.8 13.51 138.47 13.1 137.93 12.75 137.17 12.45 136.41 12.15 135.36 11.84 134.03 11.51 131.9 10.96 130.4 10.25 129.54 9.4 128.68 8.55 128.25 7.37 128.25 5.88 128.25 4.14 128.89 2.77 130.16 1.79 131.43 0.81 133.33 0.31 135.85 0.31 137 0.31 138.08 0.39 139.1 0.56 140.12 0.72 140.91 0.91 141.48 1.11L141.48 4.06C139.92 3.47 138.2 3.17 136.31 3.17 134.83 3.17 133.68 3.37 132.86 3.75 132.04 4.14 131.63 4.85 131.63 5.87 131.63 6.47 131.77 6.95 132.06 7.32 132.35 7.69 132.84 8.01 133.55 8.27 134.26 8.54 135.24 8.83 136.49 9.16 138.11 9.57 139.37 10.06 140.26 10.62 141.15 11.18 141.78 11.84 142.14 12.59 142.5 13.34 142.68 14.18 142.68 15.13 142.68 16.87 142.03 18.24 140.74 19.24 139.44 20.24 137.48 20.74 134.86 20.74Z" fill="currentColor"/><path d="M53.02 45.69 53.02 25.88 62.62 25.88C64.59 25.88 66.04 26.34 66.99 27.26 67.93 28.18 68.41 29.49 68.41 31.17 68.41 32.24 68.19 33.13 67.76 33.86 67.33 34.59 66.75 35.14 66.04 35.51 67 35.78 67.77 36.25 68.33 36.94 68.89 37.63 69.18 38.64 69.18 39.97 69.18 41.9 68.66 43.33 67.63 44.28 66.59 45.22 65.07 45.7 63.06 45.7L53.02 45.7ZM56.37 34.34 62.15 34.34C63.28 34.34 64.08 34.08 64.56 33.56 65.04 33.04 65.28 32.33 65.28 31.45 65.28 30.42 65.03 29.66 64.54 29.16 64.05 28.66 63.12 28.41 61.77 28.41L56.36 28.41 56.36 34.34ZM56.37 43.23 62.34 43.23C63.53 43.23 64.4 42.98 64.96 42.48 65.51 41.98 65.79 41.1 65.79 39.85 65.79 38.82 65.52 38.06 64.97 37.56 64.43 37.06 63.44 36.81 62 36.81L56.37 36.81 56.37 43.23Z" fill="currentColor"/><path d="M70.77 45.69 78.34 25.88 82.09 25.88 89.6 45.69 86.15 45.69 84.18 40.58 76.21 40.58 74.24 45.69 70.77 45.69ZM76.74 38 83.63 38 80.18 28.92 76.74 38Z" fill="currentColor"/><path d="M92.89 45.69 92.89 25.88 95.84 25.88 106.18 40.46 106.18 25.88 109.5 25.88 109.5 45.69 106.55 45.69 96.24 31.14 96.24 45.69 92.89 45.69Z" fill="currentColor"/><path d="M113.41 45.69 113.41 25.88 116.76 25.88 116.76 34.99 125.19 25.88 129.07 25.88 121.78 33.88 129.38 45.69 125.81 45.69 119.69 36 116.77 39.14 116.77 45.69 113.41 45.69Z" fill="currentColor"/></g></g></g></svg><button class="lang" id="langBtn" type="button"></button></header>
+
+  <section id="intro">
+    <div class="shapes" aria-hidden="true" style="margin-top:22px"><span class="sh circle"></span><span class="sh square"></span><span class="sh tri"></span></div>
+    <div class="hero"><span class="bar-accent" aria-hidden="true"></span><h1 data-t="title"></h1></div>
+    <p class="lede" data-t="lede"></p>
+    <div class="facts">
+      <div class="fact"><b>18</b><span data-t="f1"></span></div>
+      <div class="fact"><b data-t="f2n"></b><span data-t="f2"></span></div>
+      <div class="fact"><b>3</b><span data-t="f3"></span></div>
+    </div>
+    <p data-t="intro" data-html="1"></p>
+    <div class="start-row">
+      <button class="btn" id="startBtn" data-t="start"></button>
+      <button class="btn ghost hidden" id="resumeBtn" data-t="resume"></button>
+    </div>
+    <p class="note" data-t="privacy"></p>
+  </section>
+
+  <section id="quiz" class="hidden" aria-live="polite">
+    <div class="top">
+      <button class="back" id="backBtn" data-t="back"></button>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="track" aria-hidden="true"><div class="fill" id="fill"></div></div>
+    <p class="prompt" data-t="prompt"></p>
+    <h2 class="statement" id="statement"></h2>
+    <div class="scale" id="scale" role="group"></div>
+  </section>
+
+  <section id="results" class="hidden">
+    <div class="res-head">
+      <div class="shapes" aria-hidden="true" id="domShape"></div>
+      <h1 id="resTitle"></h1>
+    </div>
+    <p class="lede" id="resLede"></p>
+    <div class="chart" id="chart"></div>
+    <p class="legend" data-t="legend"></p>
+    <div id="profiles"></div>
+    <div class="reflect">
+      <h3 data-t="rH"></h3>
+      <p data-t="rP"></p>
+      <ul><li data-t="r1"></li><li data-t="r2"></li><li data-t="r3"></li></ul>
+      <p data-t="rKeep"></p>
+    </div>
+    <div class="actions"><button class="btn ghost" id="retakeBtn" data-t="retake"></button></div>
+    <p class="note" data-t="shot"></p>
+  </section>
+</main>
+
+<script>
+const T = {
+  en: {
+    switchTo: "العربية", title: "Change Reaction Self-Assessment",
+    lede: "How do you usually react when change arrives at work? Rate 18 statements about your own behavior and see your typical pattern.",
+    f1: "statements", f2n: "8–10", f2: "minutes", f3: "reaction patterns",
+    intro: "There are no right or wrong answers. Think about how you <em>actually</em> behave during change, not how you would like to behave. Honest answers give you the most useful picture.",
+    start: "Start the assessment", resume: "Continue where I left off",
+    privacy: "Your answers stay on this device. Nothing is sent or stored anywhere else.",
+    back: "‹ Back", of: (a, b) => a + " of " + b, prompt: "How true is this for you during change?", ratingLabel: "Your rating",
+    scale: ["Strongly disagree", "Disagree", "Neither agree nor disagree", "Agree", "Strongly agree"],
+    strongest: (n) => "Your strongest pattern is " + n,
+    split: (ns) => "Your reactions are split between " + ns.join(" and "),
+    splitLede: "No single pattern stands out. Read the profiles below and notice which situations bring out each one.",
+    levels: ["strong", "moderate", "low"],
+    legend: "Each score shows how strongly you recognized that pattern in yourself, from 0% (not at all) to 100% (very strongly). Everyone shows all three patterns to some degree.",
+    looks: "What it can look like", watch: "What to watch for", lead: "A leadership move to try",
+    rH: "Take this into the next activity", rP: "Look at your highest Neutral or Resistant statement. Then ask yourself:",
+    r1: "What might I be protecting when I behave this way?", r2: "What would I have to believe for this behavior to make sense?", r3: "What is one small, safe experiment I could try instead?",
+    rKeep: "Keep your answers. You will use them in the Sprint Canvas.",
+    retake: "Retake the assessment", shot: "Take a screenshot of this page if you want to keep your results.",
+  },
+  ar: {
+    switchTo: "English", title: "التقييم الذاتي لردود الفعل تجاه التغيير",
+    lede: "كيف تتصرف عادةً عندما يحدث تغيير في العمل؟ قيّم 18 عبارة عن سلوكك، وتعرّف على نمطك المعتاد.",
+    f1: "عبارة", f2n: "\u20668–10\u2069", f2: "دقائق", f3: "أنماط لردود الفعل",
+    intro: "لا توجد إجابات صحيحة أو خاطئة. فكّر في الطريقة التي تتصرف بها <em>فعلًا</em> أثناء التغيير، وليس في الطريقة التي تتمنى أن تتصرف بها. كلما كانت إجاباتك صادقة، كانت الصورة أوضح وأكثر فائدة.",
+    start: "ابدأ التقييم", resume: "أكمل من حيث توقفت",
+    privacy: "إجاباتك تبقى على هذا الجهاز فقط، ولا يتم إرسالها أو حفظها في أي مكان آخر.",
+    back: "رجوع ›", of: (a, b) => a + " من " + b, prompt: "إلى أي مدى تنطبق عليك هذه العبارة أثناء التغيير؟", ratingLabel: "تقييمك",
+    scale: ["لا أوافق بشدة", "لا أوافق", "محايد", "أوافق", "أوافق بشدة"],
+    strongest: (n) => "أقوى نمط لديك هو: " + n,
+    split: (ns) => "ردود أفعالك موزعة بين نمطي " + ns.join(" و"),
+    splitLede: "لا يبرز نمط واحد بوضوح. اقرأ الأنماط أدناه، ولاحظ المواقف التي تُظهر كل نمط منها.",
+    levels: ["قوي", "متوسط", "منخفض"],
+    legend: "توضح كل نتيجة مدى تعرّفك على هذا النمط في نفسك، من 0% (لا ينطبق إطلاقًا) إلى 100% (ينطبق بقوة). كل شخص يُظهر الأنماط الثلاثة بدرجات مختلفة.",
+    looks: "كيف يظهر هذا النمط", watch: "ما الذي يجب الانتباه له", lead: "خطوة قيادية جرّبها",
+    rH: "خذ هذا معك إلى النشاط التالي", rP: "انظر إلى أعلى عبارة قيّمتها في نمط المحايد أو المقاوم، ثم اسأل نفسك:",
+    r1: "ما الذي قد أحميه عندما أتصرف بهذه الطريقة؟", r2: "ما الذي يجب أن أؤمن به حتى يبدو هذا السلوك منطقيًا؟", r3: "ما التجربة الصغيرة والآمنة التي يمكنني تجربتها بدلًا من ذلك؟",
+    rKeep: "احتفظ بإجاباتك، فستستخدمها في نشاط الـ Sprint Canvas.",
+    retake: "أعد التقييم", shot: "التقط صورة للشاشة إذا أردت الاحتفاظ بنتائجك.",
+  },
+};
+const ITEMS = [
+  { s: "S", en: "When a change is announced, I look for ways to make it work in my area.", ar: "عندما يُعلَن عن تغيير، أبحث عن طرق لإنجاحه في مجال عملي." },
+  { s: "N", en: "I keep my opinions about a change to myself, even when I have concerns.", ar: "أحتفظ بآرائي حول التغيير لنفسي، حتى عندما تكون لدي مخاوف." },
+  { s: "R", en: "When a change runs into problems, my first thought is about who caused them.", ar: "عندما يواجه التغيير مشكلات، يكون أول ما أفكر فيه هو من تسبب فيها." },
+  { s: "S", en: "I think about how a change will affect other teams and processes, and I act on it.", ar: "أفكر في تأثير التغيير على الفرق والإجراءات الأخرى، وأتصرف بناءً على ذلك." },
+  { s: "N", en: "I say I support a change even when I am not ready to act on it yet.", ar: "أقول إنني أدعم التغيير حتى عندما لا أكون مستعدًا بعد للعمل به." },
+  { s: "R", en: "I find myself explaining to others why a change will not work.", ar: "أجد نفسي أشرح للآخرين لماذا لن ينجح التغيير." },
+  { s: "N", en: "I wait to see whether a change will really last before I adjust how I work.", ar: "أنتظر لأرى ما إذا كان التغيير سيستمر فعلًا قبل أن أغيّر طريقة عملي." },
+  { s: "S", en: "When a new process causes problems, I try to solve them instead of waiting.", ar: "عندما يسبب إجراء جديد مشكلات، أحاول حلها بدلًا من الانتظار." },
+  { s: "R", en: "I keep using the old way of working when I believe it is better.", ar: "أستمر في العمل بالطريقة القديمة عندما أعتقد أنها أفضل." },
+  { s: "N", en: "I sometimes disagree with a change but go along with it without saying much.", ar: "أختلف أحيانًا مع التغيير، لكنني أسايره دون أن أقول الكثير." },
+  { s: "S", en: "I take the initiative to suggest improvements while a change is happening.", ar: "أبادر باقتراح تحسينات أثناء تنفيذ التغيير." },
+  { s: "R", en: "I have delayed tasks linked to a change I did not agree with.", ar: "سبق أن أجّلت مهام مرتبطة بتغيير لم أكن موافقًا عليه." },
+  { s: "S", en: "I can usually name what I am feeling about a change and why.", ar: "أستطيع عادةً أن أحدد ما أشعر به تجاه التغيير وسبب ذلك." },
+  { s: "R", en: "I feel that changes are done to me rather than with me.", ar: "أشعر أن التغييرات تُفرض عليّ بدلًا من أن تُصنع معي." },
+  { s: "N", en: "I follow new procedures only as far as I am required to.", ar: "ألتزم بالإجراءات الجديدة فقط بالقدر المطلوب مني." },
+  { s: "S", en: "I help colleagues who are struggling to adapt to something new.", ar: "أساعد زملائي الذين يجدون صعوبة في التكيف مع شيء جديد." },
+  { s: "N", en: "I prefer others to take the lead when something new needs to be tried.", ar: "أفضّل أن يتولى غيري زمام المبادرة عندما نحتاج إلى تجربة شيء جديد." },
+  { s: "R", en: "I share my frustration about a change with colleagues more than with the people who decided it.", ar: "أشارك إحباطي من التغيير مع زملائي أكثر مما أشاركه مع من اتخذوا القرار." },
+];
+const STYLES = {
+  S: { color: "var(--teal)", shape: "circle",
+    en: { name: "Supportive",
+      lede: "You tend to engage with change actively: you look for ways to make it work and take responsibility for improving it.",
+      looks: ["Taking responsibility to start improvements", "Considering how the change affects systems and other teams, then acting on it", "Solving problems so the change works", "Understanding your own reactions and feelings about the change"],
+      watch: ["Moving faster than your team and assuming they feel the same", "Overlooking quiet doubts in others because you are already on board", "Taking on too much yourself instead of involving people"],
+      lead: "Use your energy to bring others along. Ask what makes the change hard for them, and invite quieter colleagues into small parts of the work." },
+    ar: { name: "داعم",
+      lede: "تميل إلى التفاعل مع التغيير بإيجابية ونشاط: تبحث عن طرق لإنجاحه، وتتحمل مسؤولية تحسينه.",
+      looks: ["تحمّل مسؤولية المبادرة بالتحسينات", "التفكير في تأثير التغيير على الأنظمة والفرق الأخرى، ثم التصرف بناءً عليه", "حل المشكلات لضمان نجاح التغيير", "فهم ردود أفعالك ومشاعرك تجاه التغيير"],
+      watch: ["التحرك أسرع من فريقك وافتراض أنهم يشعرون بما تشعر به", "إغفال الشكوك الصامتة لدى الآخرين لأنك مقتنع بالفعل", "تحمّل الكثير بنفسك بدلًا من إشراك الآخرين"],
+      lead: "استخدم طاقتك لتأخذ الآخرين معك. اسألهم عمّا يجعل التغيير صعبًا عليهم، وأشرك الزملاء الأكثر هدوءًا في أجزاء صغيرة من العمل." } },
+  N: { color: "var(--yellow)", shape: "square",
+    en: { name: "Neutral",
+      lede: "You tend to hold back during change: you may agree on the surface, keep your views to yourself, or wait before committing.",
+      looks: ["Saying you support the change but not yet acting on it", "Keeping your opinions or concerns to yourself", "Disagreeing but not stopping the change", "Doing only what is required"],
+      watch: ["Others may read your silence as full support", "Unspoken concerns can grow into quiet resistance", "Your experience and ideas never reach the people who could use them"],
+      lead: "Name one concern or idea out loud this week, to the right person. Ask yourself what you are waiting for before you commit." },
+    ar: { name: "محايد",
+      lede: "تميل إلى التحفظ أثناء التغيير: قد توافق في الظاهر، أو تحتفظ بآرائك لنفسك، أو تنتظر قبل أن تلتزم.",
+      looks: ["إعلان دعمك للتغيير دون أن تبدأ في العمل به", "الاحتفاظ بآرائك أو مخاوفك لنفسك", "الاختلاف مع التغيير دون إيقافه", "القيام بالحد الأدنى المطلوب فقط"],
+      watch: ["قد يفسّر الآخرون صمتك على أنه دعم كامل", "المخاوف غير المعلنة قد تتحول إلى مقاومة صامتة", "خبرتك وأفكارك لا تصل إلى من يمكنهم الاستفادة منها"],
+      lead: "عبّر هذا الأسبوع عن فكرة أو مخاوف واحدة بصوت مسموع، وللشخص المناسب. واسأل نفسك: ما الذي أنتظره قبل أن ألتزم؟" } },
+  R: { color: "var(--orange)", shape: "tri",
+    en: { name: "Resistant",
+      lede: "You tend to push back on change: you may see its weaknesses quickly, hold on to what works, or feel the change is being imposed.",
+      looks: ["Focusing on who caused problems", "Holding on to the old way of working", "Pointing out why the change will not work", "Delaying tasks linked to a change you disagree with"],
+      watch: ["Your valid concerns can be dismissed if they come across as blocking", "Frustration shared sideways rarely changes the decision", "Your team may copy your resistance"],
+      lead: "Treat your resistance as information. Ask what you might be losing (status, certainty, control, belonging or fairness), and take that concern to the people who can act on it." },
+    ar: { name: "مقاوم",
+      lede: "تميل إلى مقاومة التغيير: قد ترى نقاط ضعفه بسرعة، أو تتمسك بما ينجح، أو تشعر أن التغيير مفروض عليك.",
+      looks: ["التركيز على من تسبب في المشكلات", "التمسك بطريقة العمل القديمة", "الإشارة إلى أسباب عدم نجاح التغيير", "تأجيل المهام المرتبطة بتغيير لا توافق عليه"],
+      watch: ["قد يتم تجاهل مخاوفك المشروعة إذا بدت وكأنها عرقلة", "مشاركة الإحباط مع الزملاء نادرًا ما تغيّر القرار", "قد يقلّد فريقك مقاومتك"],
+      lead: "تعامل مع مقاومتك كمعلومة. اسأل نفسك ما الذي قد تخسره (مكانتك، أو وضوح المستقبل، أو سيطرتك، أو انتماءك، أو شعورك بالعدالة)، ثم انقل هذه المخاوف إلى من يستطيعون التصرف بشأنها." } },
+};
+const KEY = "cra_progress_v1", LKEY = "cra_lang_v1";
+let lang = "en";
+try { const l = localStorage.getItem(LKEY); if (l === "ar" || l === "en") lang = l; } catch (e) {}
+let answers = new Array(ITEMS.length).fill(null);
+let idx = 0, screen = "intro";
+
+const $ = (id) => document.getElementById(id);
+const t = () => T[lang];
+function save() { try { localStorage.setItem(KEY, JSON.stringify({ answers, idx })); } catch (e) {} }
+function load() { try { const d = JSON.parse(localStorage.getItem(KEY) || "null"); if (d && Array.isArray(d.answers) && d.answers.length === ITEMS.length) return d; } catch (e) {} return null; }
+function clearSave() { try { localStorage.removeItem(KEY); } catch (e) {} }
+function show(id) { screen = id; ["intro", "quiz", "results"].forEach((s) => $(s).classList.toggle("hidden", s !== id)); window.scrollTo(0, 0); }
+
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.title = t().title;
+  $("langBtn").textContent = t().switchTo;
+  $("langBtn").setAttribute("lang", lang === "ar" ? "en" : "ar");
+  document.querySelectorAll("[data-t]").forEach((el) => {
+    const v = t()[el.dataset.t];
+    if (typeof v === "string") { if (el.dataset.html) el.innerHTML = v; else el.textContent = v; }
+  });
+  $("scale").setAttribute("aria-label", t().ratingLabel);
+  if (screen === "quiz") renderQ();
+  if (screen === "results") showResults(true);
+}
+
+function renderQ() {
+  $("count").textContent = t().of(idx + 1, ITEMS.length);
+  $("fill").style.width = (idx / ITEMS.length * 100) + "%";
+  $("statement").textContent = ITEMS[idx][lang];
+  $("backBtn").disabled = idx === 0;
+  const sc = $("scale"); sc.innerHTML = "";
+  t().scale.forEach((label, i) => {
+    const b = document.createElement("button");
+    b.className = "opt"; b.type = "button";
+    b.setAttribute("aria-pressed", answers[idx] === i + 1 ? "true" : "false");
+    b.innerHTML = '<span class="dot">' + (i + 1) + "</span><span>" + label + "</span>";
+    b.addEventListener("click", () => choose(i + 1, b));
+    sc.appendChild(b);
+  });
+}
+function choose(v, el) {
+  answers[idx] = v; save();
+  [...$("scale").children].forEach((c) => c.setAttribute("aria-pressed", c === el ? "true" : "false"));
+  setTimeout(() => {
+    if (idx < ITEMS.length - 1) { idx++; save(); renderQ(); }
+    else { $("fill").style.width = "100%"; clearSave(); showResults(false); }
+  }, 220);
+}
+function scores() {
+  const sum = { S: 0, N: 0, R: 0 }, n = { S: 0, N: 0, R: 0 };
+  ITEMS.forEach((it, i) => { sum[it.s] += answers[i]; n[it.s]++; });
+  const pct = {};
+  Object.keys(sum).forEach((k) => { pct[k] = Math.round((sum[k] - n[k]) / (4 * n[k]) * 100); });
+  return pct;
+}
+function level(p) { const L = t().levels; return p >= 67 ? L[0] : p >= 40 ? L[1] : L[2]; }
+function showResults(rerender) {
+  const pct = scores();
+  const order = Object.keys(pct).sort((a, b) => pct[b] - pct[a]);
+  const top = order.filter((k) => pct[k] === pct[order[0]]);
+  const S = (k) => STYLES[k][lang];
+  $("domShape").innerHTML = top.map((k) => '<span class="sh ' + STYLES[k].shape + '"></span>').join("");
+  $("resTitle").textContent = top.length > 1 ? t().split(top.map((k) => S(k).name)) : t().strongest(S(top[0]).name);
+  $("resLede").textContent = top.length > 1 ? t().splitLede : S(top[0]).lede;
+  $("chart").innerHTML = ["S", "N", "R"].map((k) =>
+    '<div class="row"><span class="sh ' + STYLES[k].shape + '" aria-hidden="true"></span><div>' +
+    '<div class="name"><span>' + S(k).name + "</span><span>" + pct[k] + (lang === "ar" ? "%، " : "%, ") + level(pct[k]) + "</span></div>" +
+    '<div class="meter" role="img" aria-label="' + S(k).name + " " + pct[k] + '%"><i style="background:' + STYLES[k].color + (rerender ? ";width:" + pct[k] + "%" : "") + '" data-w="' + pct[k] + '"></i></div></div></div>').join("");
+  $("profiles").innerHTML = order.map((k) => {
+    const s = S(k), alt = lang === "ar" ? " (" + STYLES[k].en.name + ")" : "";
+    return '<div class="profile"><h3><span class="sh ' + STYLES[k].shape + '" aria-hidden="true" style="transform:scale(.75)"></span>' + s.name + alt + " " + pct[k] + "%</h3>" +
+      "<p>" + s.lede + "</p>" +
+      '<p class="sub">' + t().looks + "</p><ul>" + s.looks.map((x) => "<li>" + x + "</li>").join("") + "</ul>" +
+      '<p class="sub">' + t().watch + "</p><ul>" + s.watch.map((x) => "<li>" + x + "</li>").join("") + "</ul>" +
+      '<p class="sub">' + t().lead + "</p><p>" + s.lead + "</p></div>";
+  }).join("");
+  if (!rerender) {
+    show("results");
+    requestAnimationFrame(() => setTimeout(() => document.querySelectorAll(".meter i").forEach((i) => { i.style.width = i.dataset.w + "%"; }), 60));
+  }
+}
+
+$("langBtn").addEventListener("click", () => { lang = lang === "en" ? "ar" : "en"; try { localStorage.setItem(LKEY, lang); } catch (e) {} applyLang(); });
+$("startBtn").addEventListener("click", () => { answers = new Array(ITEMS.length).fill(null); idx = 0; clearSave(); show("quiz"); renderQ(); });
+$("resumeBtn").addEventListener("click", () => { const d = load(); if (d) { answers = d.answers; idx = d.idx; } show("quiz"); renderQ(); });
+$("backBtn").addEventListener("click", () => { if (idx > 0) { idx--; save(); renderQ(); } });
+$("retakeBtn").addEventListener("click", () => { answers = new Array(ITEMS.length).fill(null); idx = 0; clearSave(); show("intro"); $("resumeBtn").classList.add("hidden"); });
+
+applyLang();
+const saved = load();
+if (saved && saved.answers.some((a) => a !== null)) $("resumeBtn").classList.remove("hidden");
+</script>
+</body>
+</html>
